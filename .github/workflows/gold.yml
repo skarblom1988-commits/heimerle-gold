@@ -49,6 +49,7 @@ jobs:
           if [[ ! -s public/index.html ]]; then
             python audit.py || code=$?
           fi
+          python mobile.py
           test -s public/report-2026-12-17.html
           echo 'publish=yes' >> "$GITHUB_OUTPUT"
           for file in index.html gold.txt gold.json; do
