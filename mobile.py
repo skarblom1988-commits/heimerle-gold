@@ -15,7 +15,7 @@ main{width:min(100%,34rem);margin:auto;padding:clamp(1rem,5vw,2rem)}
 header{display:flex;align-items:center;color:white;gap:.9rem;margin:.5rem 0 1.5rem}
 img{width:3.75rem;height:auto;border-radius:26%;border:1px solid #ffffff33}
 header span{font-size:.87rem;letter-spacing:.045em;color:#ffe09a}
-h1{font-size:clamp(1.7rem,7vw,2.1rem);line-height:1.15;letter-spacing:-.03em;margin:0}
+h1{text-wrap:balance;font-size:clamp(1.22rem,5.6vw,1.8rem);line-height:1.15;letter-spacing:-.03em;margin:0}
 article{background:white;border-radius:1.4rem;box-shadow:0 6px 26px #18352a10,0 1px 3px #18352a12;padding:clamp(1rem,5vw,1.8rem)}
 strong{display:inline-flex;gap:.45rem;align-items:center;background:#e1f6e8;color:#146139;padding:.34rem .72rem;border-radius:2rem;font-size:.86rem}
 strong:before{content:"";width:.55rem;height:.55rem;background:#168449;border-radius:100%}
@@ -57,16 +57,16 @@ def render(data):
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Goldpreise – Heimerle + Meule</title>
+<title>Goldpreise für Wolfgang Becker</title>
 <meta name="theme-color" content="#103b35">
-<meta name="apple-mobile-web-app-title" content="Goldpreise">
+<meta name="apple-mobile-web-app-title" content="Goldpreise für Wolfgang Becker">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" sizes="180x180" href="gold-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="gold-192.png">
 <link rel="manifest" href="site.webmanifest">
 <style>{CSS}</style></head>
 <body><main><header><img src="gold-180.png" width="60" height="60" alt="">
-<div><span>Heimerle + Meule</span><h1>Goldpreise</h1></div></header>
+<div><span>Heimerle + Meule</span><h1>Goldpreise für Wolfgang Becker</h1></div></header>
 <article>{body}
 <form action="./" method="get"><input type="hidden" name="stand" value="{token}">
 <button type="submit"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M21 10a9 9 0 1 0-2 8"/></svg>Aktualisieren</button></form>
@@ -82,7 +82,7 @@ def build(folder):
         name = f"gold-{n}.png"
         shutil.copyfile(Path(__file__).with_name(name), folder / name)
         icons.append(dict(src=name, sizes=f"{n}x{n}", type="image/png"))
-    manifest = dict(name="Goldpreise – Heimerle + Meule", short_name="Goldpreise",
+    manifest = dict(name="Goldpreise für Wolfgang Becker", short_name="Goldpreise für Wolfgang Becker",
                     lang="de", start_url="./", scope="./", display="standalone",
                     background_color="#103b35", theme_color="#103b35", icons=icons)
     gold.atomic(folder / "site.webmanifest", gold.encode(manifest))
