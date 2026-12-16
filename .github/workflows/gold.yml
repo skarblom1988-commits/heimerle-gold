@@ -1,0 +1,63 @@
+name: Gold
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: Europe/Berlin
+
+concurrency: gold-pages
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      code: ${{ steps.refresh.outputs.code }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v
+      - id: refresh
+        shell: bash
+        run: |
+          code=0
+          python gold.py || code=$?
+          for file in index.html gold.txt gold.json; do
+            test -s "public/$file"
+          done
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 0 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/last.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Save verified Au quote"
+              git push origin HEAD:main
+            fi
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - if: needs.build.outputs.code != '0'
+        run: |
+          echo "::error::Update failed. Check the build log and last verified date."
+          exit 1
