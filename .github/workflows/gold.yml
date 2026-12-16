@@ -1,10 +1,15 @@
 name: Gold
+run-name: Gold | ${{ github.event.schedule || 'manual' }}
 "on":
   workflow_dispatch:
   schedule:
     - cron: "0 8 * * *"
       timezone: Europe/Berlin
     - cron: "0 15 * * *"
+      timezone: Europe/Berlin
+    - cron: "30 15 17 12 *"
+      timezone: Europe/Berlin
+    - cron: "5 16 17 12 *"
       timezone: Europe/Berlin
 
 concurrency: gold-pages
@@ -15,7 +20,9 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: read
     outputs:
+      publish: ${{ steps.refresh.outputs.publish }}
       code: ${{ steps.refresh.outputs.code }}
     steps:
       - uses: actions/checkout@v6
@@ -27,27 +34,43 @@ jobs:
       - run: python -m unittest -v
       - id: refresh
         shell: bash
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ "$SCHEDULE" == *"17 12 *" ]]; then
+            [[ $(TZ=Europe/Berlin date +%F) == 2026-12-17 ]] || exit 0
+            if [[ -f state/audit-complete ]]; then
+              mkdir -p public
+              cp state/site/* state/report-2026-12-17.html public/
+            fi
+          fi
           code=0
-          python gold.py || code=$?
+          if [[ ! -s public/index.html ]]; then
+            python audit.py || code=$?
+          fi
+          test -s public/report-2026-12-17.html
+          echo 'publish=yes' >> "$GITHUB_OUTPUT"
           for file in index.html gold.txt gold.json; do
             test -s "public/$file"
           done
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          if [ "$code" = 0 ]; then
+          if [ -d state/site ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add state/last.json
+            git add state/
             if ! git diff --cached --quiet; then
-              git commit -m "Save verified Au quote"
+              git commit -m "Save Gold snapshots and report"
               git push origin HEAD:main
             fi
           fi
       - uses: actions/upload-pages-artifact@v4
+        if: steps.refresh.outputs.publish == 'yes'
         with:
           path: public
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
