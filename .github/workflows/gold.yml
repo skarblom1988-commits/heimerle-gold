@@ -4,6 +4,8 @@ name: Gold
   schedule:
     - cron: "0 8 * * *"
       timezone: Europe/Berlin
+    - cron: "0 15 * * *"
+      timezone: Europe/Berlin
 
 concurrency: gold-pages
 permissions: {}
