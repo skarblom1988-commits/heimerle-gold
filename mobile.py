@@ -59,11 +59,11 @@ def render(data):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goldpreise für Wolfgang Becker</title>
 <meta name="theme-color" content="#103b35">
-<meta name="apple-mobile-web-app-title" content="Goldpreise für Wolfgang Becker">
+<meta name="apple-mobile-web-app-title" content="Goldpreise">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" sizes="180x180" href="gold-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="gold-192.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="manifest" href="manifest.json">
 <style>{CSS}</style></head>
 <body><main><header><img src="gold-180.png" width="60" height="60" alt="">
 <div><span>Heimerle + Meule</span><h1>Goldpreise für Wolfgang Becker</h1></div></header>
@@ -81,11 +81,14 @@ def build(folder):
     for n in SIZES:
         name = f"gold-{n}.png"
         shutil.copyfile(Path(__file__).with_name(name), folder / name)
+        if n == 180:
+            shutil.copyfile(folder / name, folder / "apple-touch-icon.png")
+            continue
         icons.append(dict(src=name, sizes=f"{n}x{n}", type="image/png"))
-    manifest = dict(name="Goldpreise für Wolfgang Becker", short_name="Goldpreise für Wolfgang Becker",
+    manifest = dict(name="Goldpreise für Wolfgang Becker", short_name="Goldpreise",
                     lang="de", start_url="./", scope="./", display="standalone",
                     background_color="#103b35", theme_color="#103b35", icons=icons)
-    gold.atomic(folder / "site.webmanifest", gold.encode(manifest))
+    gold.atomic(folder / "manifest.json", gold.encode(manifest))
     gold.atomic(folder / "index.html", render(data))
 
 

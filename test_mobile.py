@@ -28,7 +28,17 @@ class MobileTests(unittest.TestCase):
             (folder / "gold.json").write_text(json.dumps(dict(
                 quote=None, ok=False, checked_at="2026-12-16T12:00:00Z")))
             mobile.build(folder)
-            for icon in json.loads((folder / "site.webmanifest").read_text("utf8"))["icons"]:
+            html = (folder / "index.html").read_text("utf8")
+            self.assertIn('rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"', html)
+            self.assertIn('rel="manifest" href="manifest.json"', html)
+            self.assertIn('name="apple-mobile-web-app-title" content="Goldpreise"', html)
+            apple = (folder / "apple-touch-icon.png").read_bytes()
+            self.assertEqual(apple, (folder / "gold-180.png").read_bytes())
+            self.assertEqual(apple[16:24], (180).to_bytes(4, "big") * 2)
+            manifest = json.loads((folder / "manifest.json").read_text("utf8"))
+            self.assertEqual(manifest["short_name"], "Goldpreise")
+            self.assertEqual([i["sizes"] for i in manifest["icons"]], ["192x192", "512x512"])
+            for icon in manifest["icons"]:
                 raw = (folder / icon["src"]).read_bytes()
                 self.assertEqual(raw[:8], b"\x89PNG\r\n\x1a\n")
                 self.assertEqual(icon["sizes"], "x".join(str(int.from_bytes(raw[i:i+4], "big")) for i in (16,20)))
