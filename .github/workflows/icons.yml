@@ -1,0 +1,28 @@
+name: Publish Goldpreise icons
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/icons.yml']
+concurrency: gold-pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    if: github.event.head_commit.message == 'Publish Goldpreise icons once'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir public
+          cp state/site/gold.json state/site/gold.txt public/
+          curl -fsSL --retry 3 https://skarblom1988-commits.github.io/heimerle-gold/report-2026-12-17.html -o public/report-2026-12-17.html
+          python3 mobile.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
