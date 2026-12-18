@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "session": "pm",
   "currency": "EUR",
   "metal": "Au",
   "unit": "g",
-  "buy": "108.70",
-  "sell": "117.13",
-  "sell_processed": "122.69",
-  "verified_at": "2026-12-18T07:48:56+00:00"
+  "buy": "107.08",
+  "sell": "115.39",
+  "sell_processed": "120.86",
+  "verified_at": "2026-12-18T14:39:19+00:00"
 }
