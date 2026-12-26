@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "checked_at": "2026-12-26T07:41:36+00:00",
+  "checked_at": "2026-12-26T14:26:27+00:00",
   "source": "https://hmpm-precious-metal-prices.hm-pm.com/public/pm-prices?range=1W&metals=Au",
   "quote": {
     "date": "2026-12-23",
@@ -11,6 +11,6 @@
     "buy": "106.12",
     "sell": "114.35",
     "sell_processed": "119.77",
-    "verified_at": "2026-12-26T07:41:36+00:00"
+    "verified_at": "2026-12-26T14:26:27+00:00"
   }
 }
