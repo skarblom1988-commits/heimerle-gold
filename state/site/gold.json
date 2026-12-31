@@ -1,16 +1,16 @@
 {
-  "ok": true,
-  "checked_at": "2026-12-30T14:45:30+00:00",
+  "ok": false,
+  "checked_at": "2026-12-31T07:57:03+00:00",
   "source": "https://hmpm-precious-metal-prices.hm-pm.com/public/pm-prices?range=1W&metals=Au",
   "quote": {
+    "buy": "106.12",
+    "sell": "114.35",
+    "sell_processed": "119.77",
     "date": "2026-12-23",
     "session": "pm",
     "currency": "EUR",
     "metal": "Au",
     "unit": "g",
-    "buy": "106.12",
-    "sell": "114.35",
-    "sell_processed": "119.77",
     "verified_at": "2026-12-30T14:45:30+00:00"
   }
 }
